@@ -45,7 +45,7 @@ export const CATEGORIES: Category[] = [
   { id: 'fullHouse', section: 'lower', name: 'Full house', short: 'FH', rule: `Trojica a pár rôznych hodnôt (napr. 3-3-3-5-5). Za ${FULL_HOUSE_SCORE} bodov.` },
   { id: 'smallStraight', section: 'lower', name: 'Malá postupka', short: 'MP', rule: `Štyri čísla za sebou (napr. 2-3-4-5). Za ${SMALL_STRAIGHT_SCORE} bodov.` },
   { id: 'largeStraight', section: 'lower', name: 'Veľká postupka', short: 'VP', rule: `Päť čísel za sebou (1 – 5 alebo 2 – 6). Za ${LARGE_STRAIGHT_SCORE} bodov.` },
-  { id: 'fiveKind', section: 'lower', name: 'Päť rovnakých', short: '5×', rule: `Všetkých päť kociek rovnakých. Za ${FIVE_KIND_SCORE} bodov.` },
+  { id: 'fiveKind', section: 'lower', name: 'Kniffel', short: 'K', rule: `Päť rovnakých kociek. Za ${FIVE_KIND_SCORE} bodov.` },
   { id: 'chance', section: 'lower', name: 'Voľný súčet', short: 'Σ', rule: 'Ľubovoľný hod. Počíta sa súčet všetkých kociek.' },
 ]
 

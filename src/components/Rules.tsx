@@ -45,7 +45,7 @@ export function Rules() {
           {LOWER.map((c) => <Item key={c.id} c={c} />)}
         </ul>
         <p className="mt-2 rounded-xl bg-felt-50 px-3 py-2 text-felt-700 dark:bg-felt-500/10 dark:text-felt-300">
-          <strong>Extra bonus:</strong> ak už máte v kategórii Päť rovnakých zapísaných 50 bodov a hodíte ďalších päť rovnakých kociek, získate navyše +{EXTRA_FIVE_KIND_BONUS} bodov a hod zapíšete do inej voľnej kategórie.
+          <strong>Extra bonus:</strong> ak už máte v kategórii Kniffel zapísaných 50 bodov a hodíte ďalší Kniffel, získate navyše +{EXTRA_FIVE_KIND_BONUS} bodov a hod zapíšete do inej voľnej kategórie.
         </p>
       </Card>
     </div>

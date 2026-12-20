@@ -14,7 +14,7 @@ export interface Player {
   id: string
   name: string
   scores: Partial<Record<CategoryId, number>>
-  /** Bonus za ďalšie „Päť rovnakých“ po už zapísaných 50 bodoch. */
+  /** Bonus za ďalšie „Kniffel“ po už zapísaných 50 bodoch. */
   extraBonus: number
 }
 

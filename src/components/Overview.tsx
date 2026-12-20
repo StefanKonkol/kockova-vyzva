@@ -102,7 +102,7 @@ function StatsView({ history }: { history: FinishedGame[] }) {
               ['Priemer', s.average],
               ['Úspešnosť', s.games ? `${Math.round((s.wins / s.games) * 100)} %` : '–'],
               ['Bonusy hore', s.bonuses],
-              ['Päť rovnakých', s.fiveKinds],
+              ['Kniffely', s.fiveKinds],
             ].map(([label, value]) => (
               <div key={label} className="rounded-xl bg-stone-50 py-2 dark:bg-white/5">
                 <dt className="text-[11px] text-stone-500 dark:text-stone-400">{label}</dt>

@@ -116,7 +116,7 @@ export function ScoreSheet({ game, onPick }: Props) {
             `+${UPPER_BONUS} bodov`,
           )}
           {LOWER.map(row)}
-          {showExtra && sumRow('Extra bonus', t.map((x) => (x.extraBonus ? `+${x.extraBonus}` : '')), false, 'ďalšie päť rovnakých')}
+          {showExtra && sumRow('Extra bonus', t.map((x) => (x.extraBonus ? `+${x.extraBonus}` : '')), false, 'ďalší Kniffel')}
           {sumRow('Spolu', t.map((x) => x.total), true)}
         </tbody>
       </table>

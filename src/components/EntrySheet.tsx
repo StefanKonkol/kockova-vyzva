@@ -75,7 +75,7 @@ function UpperEntry({ face, bonusPossible, onSave }: { face: number; bonusPossib
           ))}
       </div>
       {bonusPossible && (
-        <p className="mt-2 text-xs text-stone-500 dark:text-stone-400">Pri 5× získate aj extra bonus +50 bodov.</p>
+        <p className="mt-2 text-xs text-stone-500 dark:text-stone-400">Pri 5× je to Kniffel a získate aj extra bonus +50 bodov.</p>
       )}
     </>
   )
@@ -116,6 +116,9 @@ function DiceEntry({ category, bonusPossible, onSave }: { category: CategoryId; 
           </button>
         ))}
       </div>
+      {five && (
+        <p className="anim-pop mt-3 text-center text-lg font-extrabold text-felt-600 dark:text-felt-300">Kniffel!</p>
+      )}
       <Button
         className="mt-4 min-h-14 w-full text-lg"
         disabled={!complete}
