@@ -1,4 +1,5 @@
 import {
+  CATEGORIES,
   EXTRA_FIVE_KIND_BONUS,
   LOWER,
   UPPER,
@@ -25,7 +26,7 @@ export function Rules() {
           <li>V jednom ťahu môžete hádzať najviac trikrát. Po každom hode si ľubovoľné kocky odložíte a ostatné hodíte znova.</li>
           <li>Na konci ťahu zapíšete výsledok do jednej voľnej kategórie. Každú kategóriu možno použiť iba raz.</li>
           <li>Ak sa hod do žiadnej kategórie nehodí, jednu kategóriu škrtnete (0 bodov).</li>
-          <li>Hra má 14 kôl. Vyhráva hráč s najvyšším súčtom bodov.</li>
+          <li>Hra má {CATEGORIES.length} kôl. Vyhráva hráč s najvyšším súčtom bodov.</li>
           <li>Aplikácia sama vypočíta body, súčty aj bonusy. Chybný zápis opravíte tlačidlom Späť.</li>
         </ul>
       </Card>

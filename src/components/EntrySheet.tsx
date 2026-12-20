@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { type CategoryId, FIVE_KIND_SCORE, LARGE_STRAIGHT_SCORE, SMALL_STRAIGHT_SCORE, getCategory } from '../game/categories'
+import { type CategoryId, FIVE_KIND_SCORE, FULL_HOUSE_SCORE, LARGE_STRAIGHT_SCORE, SMALL_STRAIGHT_SCORE, getCategory } from '../game/categories'
 import { plural, points } from '../game/format'
 import type { Player } from '../game/game'
 import { isFiveKind, scoreFor, upperOptions } from '../game/scoring'
@@ -14,6 +14,7 @@ interface Props {
 }
 
 const FIXED: Partial<Record<CategoryId, number>> = {
+  fullHouse: FULL_HOUSE_SCORE,
   smallStraight: SMALL_STRAIGHT_SCORE,
   largeStraight: LARGE_STRAIGHT_SCORE,
   fiveKind: FIVE_KIND_SCORE,

@@ -14,12 +14,12 @@ describe('bodovanie', () => {
     expect(scoreFor('fourKind', [2, 2, 2, 6, 6])).toBe(0)
     expect(scoreFor('threeKind', [5, 5, 5, 5, 5])).toBe(25)
   })
-  it('dva páry', () => {
-    expect(scoreFor('twoPairs', [2, 2, 5, 5, 6])).toBe(14)
-    expect(scoreFor('twoPairs', [3, 3, 3, 6, 6])).toBe(18)
-    expect(scoreFor('twoPairs', [4, 4, 4, 4, 1])).toBe(0)
-    expect(scoreFor('twoPairs', [1, 1, 2, 2, 6])).toBe(6)
-    expect(scoreFor('twoPairs', [1, 2, 3, 4, 4])).toBe(0)
+  it('full house', () => {
+    expect(scoreFor('fullHouse', [3, 3, 3, 6, 6])).toBe(25)
+    expect(scoreFor('fullHouse', [2, 5, 2, 5, 2])).toBe(25)
+    expect(scoreFor('fullHouse', [2, 2, 5, 5, 6])).toBe(0)
+    expect(scoreFor('fullHouse', [4, 4, 4, 4, 1])).toBe(0)
+    expect(scoreFor('fullHouse', [4, 4, 4, 4, 4])).toBe(0)
   })
   it('postupky', () => {
     expect(scoreFor('smallStraight', [1, 2, 3, 4, 6])).toBe(30)
@@ -30,12 +30,10 @@ describe('bodovanie', () => {
     expect(scoreFor('largeStraight', [1, 2, 3, 4, 6])).toBe(0)
     expect(scoreFor('smallStraight', [2, 3, 4, 5, 6])).toBe(30)
   })
-  it('päť rovnakých, párne a voľný súčet', () => {
+  it('päť rovnakých a voľný súčet', () => {
     expect(scoreFor('fiveKind', [4, 4, 4, 4, 4])).toBe(50)
     expect(scoreFor('fiveKind', [4, 4, 4, 4, 3])).toBe(0)
     expect(isFiveKind([6, 6, 6, 6, 6])).toBe(true)
-    expect(scoreFor('evens', [1, 2, 4, 5, 6])).toBe(12)
-    expect(scoreFor('evens', [1, 3, 5, 5, 1])).toBe(0)
     expect(scoreFor('chance', [1, 2, 3, 4, 6])).toBe(16)
   })
   it('neúplný hod dáva 0', () => {

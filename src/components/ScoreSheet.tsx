@@ -74,9 +74,9 @@ export function ScoreSheet({ game, onPick }: Props) {
     <div className="overflow-x-auto rounded-2xl bg-white shadow-xl shadow-black/20 ring-1 ring-black/5 dark:bg-stone-900 dark:ring-white/10">
       <table className="w-full table-fixed border-collapse">
         <colgroup>
-          <col className={many ? 'w-[6.75rem] sm:w-40' : 'w-[7.5rem] sm:w-40'} />
+          <col className={many ? 'w-[6.75rem] sm:w-40' : ''} />
           {players.map((p) => (
-            <col key={p.id} />
+            <col key={p.id} className={many ? '' : 'w-[4.5rem] sm:w-24'} />
           ))}
         </colgroup>
         <thead>

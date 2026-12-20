@@ -5,10 +5,10 @@ Hádžete vlastnými kockami, aplikácia počíta body, súčty, bonusy a víťa
 
 ## Funkcie
 - 1 až 6 hráčov na jednom zariadení, vlastné mená, striedanie hráčov
-- 14 kategórií: Jednotky – Šestky, Trojica, Štvorica, Dva páry, Malá a Veľká postupka,
-  Päť rovnakých, Párne kocky, Voľný súčet
+- 13 kategórií: Jednotky – Šestky, Trojica, Štvorica, Full house, Malá a Veľká postupka,
+  Päť rovnakých, Voľný súčet
 - Bonus +35 za hornú časť (≥ 63), extra bonus +50 za ďalšie Päť rovnakých
-- Zápis ťuknutím: počet kociek (horná časť), „Mám to“ (postupky, päť rovnakých),
+- Zápis ťuknutím: počet kociek (horná časť), „Mám to“ (full house, postupky, päť rovnakých),
   alebo zadanie piatich kociek – body sa vypočítajú automaticky; Škrtnúť = 0
 - Späť (oprava posledného zápisu), automatické uloženie rozohranej hry
 - Vyhodnotenie s animáciou víťaza, Hrať znova
