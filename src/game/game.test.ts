@@ -14,12 +14,13 @@ function playAll(g: Game, scoreOf: (playerIndex: number, cat: string) => number)
 }
 
 describe('priebeh hry', () => {
-  it('vytvorí hru pre 1 – 6 hráčov a odmietne iné počty', () => {
+  it('vytvorí hru pre 1 – 10 hráčov a odmietne iné počty', () => {
     expect(createGame(['Anna']).players).toHaveLength(1)
     expect(createGame(['A', 'B', 'C', 'D', 'E', 'F']).players).toHaveLength(6)
+    expect(createGame(['1', '2', '3', '4', '5', '6', '7', '8', '9', '10']).players).toHaveLength(10)
     expect(() => createGame([])).toThrow()
     expect(() => createGame(['  '])).toThrow()
-    expect(() => createGame(['1', '2', '3', '4', '5', '6', '7'])).toThrow()
+    expect(() => createGame(['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11'])).toThrow()
   })
 
   it('striedanie hráčov po každom zápise', () => {

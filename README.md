@@ -4,7 +4,7 @@ Jednoduchý zapisovač bodov pre kockovú hru (v štýle Kniffel / Yahtzee) v sl
 Hádžete vlastnými kockami, aplikácia počíta body, súčty, bonusy a víťaza.
 
 ## Funkcie
-- 1 až 6 hráčov na jednom zariadení, vlastné mená, striedanie hráčov
+- 1 až 10 hráčov na jednom zariadení, vlastné mená, striedanie hráčov
 - 13 kategórií: Jednotky – Šestky, Trojica, Štvorica, Full house, Malá a Veľká postupka,
   Kniffel (päť rovnakých), Voľný súčet
 - Bonus +35 za hornú časť (≥ 63), extra bonus +50 za ďalší Kniffel

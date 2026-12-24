@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { LOWER, UPPER, UPPER_BONUS, UPPER_BONUS_THRESHOLD, type Category, type CategoryId } from '../game/categories'
 import { type Game, totals } from '../game/game'
 
@@ -10,6 +11,8 @@ export function ScoreSheet({ game, onPick }: Props) {
   const { players, current } = game
   const t = players.map(totals)
   const done = !!game.finishedAt
+  const scroller = useRef<HTMLDivElement>(null)
+  const activeHead = useRef<HTMLTableCellElement>(null)
   const lastMove = game.moves[game.moves.length - 1]
 
   const row = (c: Category) => (
@@ -68,11 +71,28 @@ export function ScoreSheet({ game, onPick }: Props) {
   )
 
   const many = players.length > 4
+  // Pri viac ako 6 hráčoch sa tabuľka posúva do strany, prvý stĺpec ostáva na mieste.
+  const crowded = players.length > 6
+
+  // Stĺpec hráča na rade udržíme vždy viditeľný.
+  useEffect(() => {
+    const box = scroller.current
+    const th = activeHead.current
+    if (!box || !th || box.scrollWidth <= box.clientWidth) return
+    const label = (box.querySelector('thead th') as HTMLElement | null)?.offsetWidth ?? 0
+    const left = th.offsetLeft - label
+    const right = th.offsetLeft + th.offsetWidth - box.clientWidth
+    if (box.scrollLeft > left) box.scrollTo({ left, behavior: 'smooth' })
+    else if (box.scrollLeft < right) box.scrollTo({ left: right, behavior: 'smooth' })
+  }, [current, players.length])
   const showExtra = t.some((x) => x.extraBonus > 0)
 
   return (
-    <div className="overflow-x-auto rounded-2xl bg-white shadow-xl shadow-black/20 ring-1 ring-black/5 dark:bg-stone-900 dark:ring-white/10">
-      <table className="w-full table-fixed border-collapse">
+    <div ref={scroller} className="overflow-x-auto overscroll-x-contain rounded-2xl bg-white shadow-xl shadow-black/20 ring-1 ring-black/5 dark:bg-stone-900 dark:ring-white/10">
+      <table
+        className="w-full table-fixed border-collapse"
+        style={crowded ? { minWidth: `calc(6.75rem + ${players.length * 3}rem)` } : undefined}
+      >
         <colgroup>
           <col className={many ? 'w-[6.75rem] sm:w-40' : ''} />
           {players.map((p) => (
@@ -87,7 +107,7 @@ export function ScoreSheet({ game, onPick }: Props) {
             {players.map((p, i) => {
               const active = !done && i === current
               return (
-                <th key={p.id} scope="col" className={`px-0.5 py-2 ${active ? 'bg-felt-50 dark:bg-felt-500/10' : ''}`}>
+                <th key={p.id} ref={active ? activeHead : undefined} scope="col" className={`px-0.5 py-2 ${active ? 'bg-felt-50 dark:bg-felt-500/10' : ''}`}>
                   <span
                     className={`block truncate rounded-full px-1 py-1 font-bold ${many ? 'text-[11px]' : 'text-xs'} ${
                       active ? 'bg-felt-600 text-white shadow dark:bg-felt-500' : 'text-stone-600 dark:text-stone-300'

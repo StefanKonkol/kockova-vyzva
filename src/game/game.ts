@@ -42,7 +42,7 @@ export interface Totals {
   total: number
 }
 
-export const MAX_PLAYERS = 6
+export const MAX_PLAYERS = 10
 
 let seq = 0
 export const uid = () => `${Date.now().toString(36)}-${(seq++).toString(36)}-${Math.random().toString(36).slice(2, 7)}`
